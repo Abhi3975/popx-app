@@ -1,0 +1,23 @@
+/* SignupScreen specific styles */
+
+.signup-screen {
+  background: #ffffff;
+}
+
+.agency-group {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.agency-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: #1D2226;
+  margin-bottom: 10px;
+  font-family: 'Rubik', sans-serif;
+}
+
+.required-star {
+  color: #FF4444;
+  margin-left: 2px;
+}

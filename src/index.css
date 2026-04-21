@@ -1,13 +1,416 @@
-body {
+/* =====================================================
+   PopX App — Global Styles
+   Design System: Rubik font, 375×812 mobile frame
+   Color Palette:
+     Primary Purple:  #6C25FF
+     Light Purple:    #CBABE8 / #B8A9D4 (login bg, light btn)
+     Body Text:       #1D2226
+     Gray Text:       #919191
+     Label Purple:    #6C25FF
+     Pink:            #FB3AB6
+     White:           #FFFFFF
+     Light Gray BG:   #EFECF4
+     Input Border:    #CBCBCB
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Rubik', sans-serif;
+  background: #EFECF4;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ── Mobile Phone Frame ─────────────────────────── */
+.app-wrapper {
+  position: relative;
+  width: 375px;
+  min-height: 812px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.08),
+    0 12px 48px rgba(0,0,0,0.15),
+    0 4px 16px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Screen Base ────────────────────────────────── */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 812px;
+}
+
+/* ── Typography ─────────────────────────────────── */
+.heading-lg {
+  font-size: 28px;
+  font-weight: 500;
+  color: #1D2226;
+  line-height: 1.35;
+}
+
+.heading-md {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1D2226;
+  line-height: 1.4;
+}
+
+.body-text {
+  font-size: 18px;
+  font-weight: 400;
+  color: #1D2226;
+  line-height: 1.5;
+}
+
+.caption {
+  font-size: 14px;
+  font-weight: 400;
+  color: #919191;
+  line-height: 1.5;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.btn {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.01em;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: #6C25FF;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: #CBABE8;
+  color: #1D2226;
+}
+
+.btn-secondary:hover {
+  opacity: 0.85;
+}
+
+.btn-disabled {
+  background: #CBCBCB;
+  color: #ffffff;
+  cursor: default;
+}
+
+/* ── Form Inputs ─────────────────────────────────── */
+.form-group {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  background: #ffffff;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6C25FF;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.form-group label.required::after {
+  content: '*';
+  color: #FF4444;
+  margin-left: 2px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 52px;
+  border: 1.5px solid #CBCBCB;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1D2226;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #CBCBCB;
+}
+
+.form-group input:focus {
+  border-color: #6C25FF;
+}
+
+/* ── Radio Buttons ───────────────────────────────── */
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1D2226;
+  font-weight: 400;
+}
+
+.radio-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #6C25FF;
+  cursor: pointer;
+}
+
+/* ── Landing Screen ──────────────────────────────── */
+.landing-screen {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-hero {
+  flex: 1;
+  position: relative;
+  background: #EFECF4;
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.dots-container {
+  position: absolute;
+  inset: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #C49A00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.landing-content {
+  padding: 32px 24px 36px;
+  background: #ffffff;
+}
+
+.landing-content h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #1D2226;
+  margin-bottom: 10px;
+}
+
+.landing-content p {
+  font-size: 18px;
+  font-weight: 400;
+  color: #1D2226;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Auth Screens (Login / Signup) ───────────────── */
+.auth-screen {
+  background: #ffffff;
+  padding: 40px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.auth-screen h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #1D2226;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.auth-screen .subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  color: #1D2226;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.auth-actions {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* ── Account / Profile Screen ───────────────────── */
+.account-screen {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.account-header {
+  background: #6C25FF;
+  padding: 50px 24px 24px;
+  position: relative;
+}
+
+.account-header-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.account-avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.account-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #CBABE8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 500;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.avatar-initials {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8F5AFF 0%, #6C25FF 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.avatar-camera-badge {
+  position: absolute;
+  bottom: 0;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #6C25FF;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.avatar-camera-badge svg {
+  width: 12px;
+  height: 12px;
+  fill: #ffffff;
+}
+
+.account-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.account-email {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+}
+
+.account-body {
+  padding: 28px 24px;
+  flex: 1;
+}
+
+.account-body p {
+  font-size: 15px;
+  font-weight: 400;
+  color: #919191;
+  line-height: 1.65;
+}
+
+/* ── Responsive tweaks ───────────────────────────── */
+@media (max-width: 420px) {
+  #root {
+    padding: 0;
+  }
+
+  .app-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

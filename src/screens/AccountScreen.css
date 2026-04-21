@@ -1,0 +1,116 @@
+/* AccountScreen specific styles — matches XD screen 4 */
+
+.account-screen {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 812px;
+}
+
+/* White top bar — "Account Settings" title */
+.account-topbar {
+  padding: 48px 24px 20px;
+  background: #ffffff;
+  border-bottom: 1.5px solid #EFECF4;
+}
+
+.account-topbar-title {
+  font-family: 'Rubik', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #1D2226;
+}
+
+/* White profile section with avatar + info row */
+.account-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 24px 20px;
+  background: #ffffff;
+}
+
+/* Avatar */
+.account-avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-initials {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #B8A0D8 0%, #9B7CC8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 500;
+  color: #ffffff;
+  font-family: 'Rubik', sans-serif;
+}
+
+.avatar-camera-badge {
+  position: absolute;
+  bottom: 0;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #6C25FF;
+  border: 2.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.avatar-camera-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Name & email info */
+.account-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-name {
+  font-family: 'Rubik', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1D2226;
+}
+
+.account-email {
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1D2226;
+}
+
+/* Divider */
+.account-divider {
+  width: 100%;
+  height: 1.5px;
+  background: #EFECF4;
+}
+
+/* Body text area */
+.account-body {
+  flex: 1;
+  padding: 24px 24px;
+  background: #ffffff;
+}
+
+.account-body p {
+  font-family: 'Rubik', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #919191;
+  line-height: 1.65;
+}
