@@ -2,136 +2,115 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './SignupScreen.css';
 
-export default function SignupScreen() {
+function SignupScreen() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    password: '',
-    company: '',
-    isAgency: 'yes',
-  });
 
-  const handle = (field) => (e) =>
-    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [company, setCompany] = useState('');
+  const [isAgency, setIsAgency] = useState('yes');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate('/account', { state: { user: formData } });
+    // pass name and email to account screen
+    navigate('/account', {
+      state: { name: fullName, email: email }
+    });
   };
 
   return (
-    <div className="screen signup-screen">
-      <div className="auth-screen">
-        <h1>Create your<br />PopX account</h1>
+    <div className="signup-wrapper">
+      <h1>Create your<br />PopX account</h1>
 
-        <form id="signup-form" onSubmit={handleSubmit} noValidate>
-          {/* Full Name */}
-          <div className="form-group">
-            <label htmlFor="signup-fullname" className="required">Full Name</label>
+      <form onSubmit={handleSubmit}>
+        <div className="input-group">
+          <label>Full Name<span className="req">*</span></label>
+          <input
+            type="text"
+            placeholder="Marry Doe"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="input-group">
+          <label>Phone number<span className="req">*</span></label>
+          <input
+            type="tel"
+            placeholder="Marry Doe"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="input-group">
+          <label>Email address<span className="req">*</span></label>
+          <input
+            type="email"
+            placeholder="Marry Doe"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="input-group">
+          <label>Password<span className="req">*</span></label>
+          <input
+            type="password"
+            placeholder="Marry Doe"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="input-group">
+          <label>Company name</label>
+          <input
+            type="text"
+            placeholder="Marry Doe"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
+        </div>
+
+        <p className="agency-label">Are you an Agency?<span className="req">*</span></p>
+        <div className="radio-row">
+          <label>
             <input
-              id="signup-fullname"
-              type="text"
-              placeholder="Marry Doe"
-              value={formData.fullName}
-              onChange={handle('fullName')}
-              required
+              type="radio"
+              name="agency"
+              value="yes"
+              checked={isAgency === 'yes'}
+              onChange={() => setIsAgency('yes')}
             />
-          </div>
-
-          {/* Phone */}
-          <div className="form-group">
-            <label htmlFor="signup-phone" className="required">Phone number</label>
+            Yes
+          </label>
+          <label>
             <input
-              id="signup-phone"
-              type="tel"
-              placeholder="Marry Doe"
-              value={formData.phone}
-              onChange={handle('phone')}
-              required
+              type="radio"
+              name="agency"
+              value="no"
+              checked={isAgency === 'no'}
+              onChange={() => setIsAgency('no')}
             />
-          </div>
+            No
+          </label>
+        </div>
 
-          {/* Email */}
-          <div className="form-group">
-            <label htmlFor="signup-email" className="required">Email address</label>
-            <input
-              id="signup-email"
-              type="email"
-              placeholder="Marry Doe"
-              value={formData.email}
-              onChange={handle('email')}
-              required
-            />
-          </div>
-
-          {/* Password */}
-          <div className="form-group">
-            <label htmlFor="signup-password" className="required">Password</label>
-            <input
-              id="signup-password"
-              type="password"
-              placeholder="Marry Doe"
-              value={formData.password}
-              onChange={handle('password')}
-              required
-            />
-          </div>
-
-          {/* Company */}
-          <div className="form-group">
-            <label htmlFor="signup-company">Company name</label>
-            <input
-              id="signup-company"
-              type="text"
-              placeholder="Marry Doe"
-              value={formData.company}
-              onChange={handle('company')}
-            />
-          </div>
-
-          {/* Agency radio */}
-          <div className="agency-group">
-            <p className="agency-label">Are you an Agency?<span className="required-star">*</span></p>
-            <div className="radio-group">
-              <label className="radio-option" htmlFor="radio-yes">
-                <input
-                  id="radio-yes"
-                  type="radio"
-                  name="isAgency"
-                  value="yes"
-                  checked={formData.isAgency === 'yes'}
-                  onChange={handle('isAgency')}
-                />
-                Yes
-              </label>
-              <label className="radio-option" htmlFor="radio-no">
-                <input
-                  id="radio-no"
-                  type="radio"
-                  name="isAgency"
-                  value="no"
-                  checked={formData.isAgency === 'no'}
-                  onChange={handle('isAgency')}
-                />
-                No
-              </label>
-            </div>
-          </div>
-        </form>
-
-        <div className="auth-actions">
-          <button
-            id="btn-create-account-submit"
-            type="submit"
-            form="signup-form"
-            className="btn btn-primary"
-          >
+        <div className="signup-btn-wrapper">
+          <button type="submit" className="btn-primary">
             Create Account
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
+
+export default SignupScreen;

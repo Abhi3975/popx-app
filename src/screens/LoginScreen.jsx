@@ -2,70 +2,57 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './LoginScreen.css';
 
-export default function LoginScreen() {
+function LoginScreen() {
   const navigate = useNavigate();
-  const [email, setEmail]     = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
-  const isFormValid = email.trim() !== '' && password.trim() !== '';
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (isFormValid) {
-      navigate('/account');
-    }
+    // navigate to account page after login
+    navigate('/account');
   };
 
+  const isFilled = email !== '' && password !== '';
+
   return (
-    <div className="screen login-screen">
-      <div className="auth-screen">
-        <h1>Signin to your<br />PopX account</h1>
-        <p className="subtitle">
-          Lorem ipsum dolor sit amet,
-          <br />
-          consectetur adipiscing elit,
-        </p>
+    <div className="login-wrapper">
+      <h1>Signin to your<br />PopX account</h1>
+      <p className="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
 
-        <form id="login-form" onSubmit={handleLogin} noValidate>
-          {/* Email */}
-          <div className="form-group">
-            <label htmlFor="login-email">Email Address</label>
-            <input
-              id="login-email"
-              type="email"
-              placeholder="Enter email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
-            />
-          </div>
+      <form onSubmit={handleLogin}>
+        <div className="input-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
 
-          {/* Password */}
-          <div className="form-group">
-            <label htmlFor="login-password">Password</label>
-            <input
-              id="login-password"
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-            />
-          </div>
-        </form>
+        <div className="input-group">
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-        <div className="auth-actions">
+        <div className="login-btn-wrapper">
           <button
-            id="btn-login"
             type="submit"
-            form="login-form"
-            className={`btn ${isFormValid ? 'btn-primary' : 'btn-login-inactive'}`}
-            disabled={!isFormValid}
+            className={isFilled ? 'btn-primary' : 'btn-inactive'}
+            disabled={!isFilled}
           >
             Login
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
+
+export default LoginScreen;

@@ -1,116 +1,85 @@
-/* AccountScreen specific styles — matches XD screen 4 */
-
-.account-screen {
-  background: #ffffff;
+.account-wrapper {
+  min-height: 812px;
+  background: white;
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 812px;
 }
 
-/* White top bar — "Account Settings" title */
-.account-topbar {
-  padding: 48px 24px 20px;
-  background: #ffffff;
-  border-bottom: 1.5px solid #EFECF4;
+.account-top {
+  padding: 44px 24px 18px;
+  border-bottom: 1px solid #efecf4;
 }
 
-.account-topbar-title {
-  font-family: 'Rubik', sans-serif;
+.account-title {
   font-size: 20px;
   font-weight: 500;
-  color: #1D2226;
+  color: #1d2226;
 }
 
-/* White profile section with avatar + info row */
-.account-profile-section {
+.profile-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 24px 24px 20px;
-  background: #ffffff;
+  gap: 14px;
+  padding: 22px 24px;
 }
 
-/* Avatar */
-.account-avatar-wrapper {
+.avatar-box {
   position: relative;
   flex-shrink: 0;
 }
 
-.avatar-initials {
-  width: 72px;
-  height: 72px;
+.avatar-circle {
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #B8A0D8 0%, #9B7CC8 100%);
+  background: #b8a9d4;
+  color: white;
+  font-size: 26px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: 500;
-  color: #ffffff;
-  font-family: 'Rubik', sans-serif;
 }
 
-.avatar-camera-badge {
+.camera-btn {
   position: absolute;
   bottom: 0;
   right: -2px;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
+  background: #6c25ff;
   border-radius: 50%;
-  background: #6C25FF;
-  border: 2.5px solid #ffffff;
+  border: 2px solid white;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  padding: 0;
 }
 
-.avatar-camera-badge svg {
-  width: 11px;
-  height: 11px;
-}
-
-/* Name & email info */
-.account-user-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.account-name {
-  font-family: 'Rubik', sans-serif;
+.user-name {
   font-size: 15px;
   font-weight: 500;
-  color: #1D2226;
+  color: #1d2226;
+  margin-bottom: 4px;
 }
 
-.account-email {
-  font-family: 'Rubik', sans-serif;
+.user-email {
   font-size: 14px;
-  font-weight: 400;
-  color: #1D2226;
+  color: #1d2226;
 }
 
-/* Divider */
-.account-divider {
-  width: 100%;
-  height: 1.5px;
-  background: #EFECF4;
+.divider {
+  height: 1px;
+  background: #efecf4;
 }
 
-/* Body text area */
 .account-body {
+  padding: 24px;
   flex: 1;
-  padding: 24px 24px;
-  background: #ffffff;
 }
 
 .account-body p {
-  font-family: 'Rubik', sans-serif;
   font-size: 15px;
-  font-weight: 400;
   color: #919191;
-  line-height: 1.65;
+  line-height: 1.6;
 }

@@ -1,23 +1,39 @@
-/* LoginScreen specific styles */
-
-.login-screen {
-  background: #ffffff;
+.login-wrapper {
+  padding: 40px 24px;
+  min-height: 812px;
+  display: flex;
+  flex-direction: column;
+  background: white;
 }
 
-/* Gray/disabled button state — exactly as in the XD design */
-.btn-login-inactive {
+.login-wrapper h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #1d2226;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #1d2226;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.login-btn-wrapper {
+  margin-top: auto;
+}
+
+.btn-inactive {
   width: 100%;
-  height: 50px;
+  padding: 14px;
+  background-color: #cbcbcb;
+  color: white;
   border: none;
   border-radius: 6px;
-  font-family: 'Rubik', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  background: #CBCBCB;
-  color: #ffffff;
+  font-family: 'Rubik', sans-serif;
   cursor: default;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }

@@ -1,23 +1,50 @@
-/* SignupScreen specific styles */
-
-.signup-screen {
-  background: #ffffff;
+.signup-wrapper {
+  padding: 40px 24px 30px;
+  min-height: 812px;
+  display: flex;
+  flex-direction: column;
+  background: white;
 }
 
-.agency-group {
-  margin-top: 8px;
-  margin-bottom: 6px;
+.signup-wrapper h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #1d2226;
+  margin-bottom: 24px;
+  line-height: 1.35;
+}
+
+.req {
+  color: red;
+  margin-left: 2px;
 }
 
 .agency-label {
   font-size: 13px;
-  font-weight: 400;
-  color: #1D2226;
-  margin-bottom: 10px;
-  font-family: 'Rubik', sans-serif;
+  color: #1d2226;
+  margin-bottom: 8px;
 }
 
-.required-star {
-  color: #FF4444;
-  margin-left: 2px;
+.radio-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #1d2226;
+  cursor: pointer;
+}
+
+.radio-row input[type="radio"] {
+  accent-color: #6c25ff;
+}
+
+.signup-btn-wrapper {
+  margin-top: auto;
+  padding-top: 20px;
 }

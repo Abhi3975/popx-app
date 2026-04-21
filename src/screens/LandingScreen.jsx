@@ -2,8 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './LandingScreen.css';
 
-/* Dot positions from the Adobe XD design (approximate percentages within the hero area) */
-const DOTS = [
+// dot positions I picked to match the design
+const dots = [
   { id: 1,  top: '34%', left: '52%' },
   { id: 2,  top: '42%', left: '44%' },
   { id: 3,  top: '51%', left: '50%' },
@@ -16,47 +16,37 @@ const DOTS = [
   { id: 13, top: '76%', left: '20%' },
 ];
 
-export default function LandingScreen() {
+function LandingScreen() {
   const navigate = useNavigate();
 
   return (
-    <div className="screen landing-screen">
-      {/* Hero / Illustration area */}
-      <div className="landing-hero">
-        <div className="dots-container">
-          {DOTS.map((dot) => (
-            <span
-              key={dot.id}
-              className="dot"
-              style={{ top: dot.top, left: dot.left }}
-            >
-              {dot.id}
-            </span>
-          ))}
-        </div>
+    <div className="landing-wrapper">
+      <div className="hero-section">
+        {dots.map(dot => (
+          <div
+            key={dot.id}
+            className="dot-circle"
+            style={{ top: dot.top, left: dot.left }}
+          >
+            {dot.id}
+          </div>
+        ))}
       </div>
 
-      {/* Bottom content */}
       <div className="landing-content">
         <h1>Welcome to PopX</h1>
-        <p>
-          Lorem ipsum dolor sit amet,
-          <br />
-          consectetur adipiscing elit,
-        </p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
 
-        <div className="landing-buttons">
+        <div className="btn-group">
           <button
-            id="btn-create-account"
-            className="btn btn-primary"
+            className="btn-primary"
             onClick={() => navigate('/signup')}
           >
             Create Account
           </button>
 
           <button
-            id="btn-already-registered"
-            className="btn btn-secondary"
+            className="btn-secondary"
             onClick={() => navigate('/login')}
           >
             Already Registered? Login
@@ -66,3 +56,5 @@ export default function LandingScreen() {
     </div>
   );
 }
+
+export default LandingScreen;
